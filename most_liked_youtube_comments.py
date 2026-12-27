@@ -6,7 +6,7 @@ import os
 from googleapiclient.discovery import build
 from tqdm import tqdm
 
-youtube_v3_api_key = "YOUR_API_KEY"
+youtube_v3_api_key = "YOUR_API_KEY" #this could be input("Enter api key: "). that way the user wouldn't need to open this file and edit this.
 
 print("Welcome to the YouTube Comment Fetcher! \\o/ - Written by @slackeight")
 
