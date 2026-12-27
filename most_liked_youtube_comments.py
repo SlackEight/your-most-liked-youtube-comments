@@ -32,6 +32,9 @@ possible_paths = [
     'comments',
     '.'
 ]
+
+comments_files = None
+
 for path in possible_paths:
     if os.path.exists(path) and "comments.csv" in os.listdir(path):
         comments_files = [path+"/"+f for f in os.listdir(path) if f.endswith('.csv')]
@@ -43,8 +46,12 @@ if not comments_files:
     1. If you haven't downloaded your YouTube data from Google Takeout, you can do that here: https://takeout.google.com/settings/takeout
     - Click deselect all on the top right, and then only select YouTube and YouTube Music. Then request your data. They take a while to process, but will send you a download link when they're done.
     
-    2. If you've already downloaded your Takeout files, make sure you've extracted them, and placed this python script (top_comments.py) inside the Takeout folder. It should work anywhere in the root of the Takeout folder."""
+    2. If you've already downloaded your Takeout files, make sure you've extracted them, and placed this python script (top_comments.py) inside the Takeout folder. It should work anywhere in the root of the Takeout folder.
+    
+    3. If the Takeout filenames are in a different language, change the possible_paths or the filenames to match eachother."""
+    
     raise FileNotFoundError(error_message)
+
 
 comment_ids = []
 for file in comments_files:
